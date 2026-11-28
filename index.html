@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101010" />
+  <title>Smart Godown — Warehouse Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Smart Godown home">
+      <span class="brand-symbol">SG<span>+</span></span>
+      <span class="brand-copy"><strong>SMART GODOWN</strong><small>WAREHOUSE INTELLIGENCE</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#overview">Overview</a><a href="#workspace">Optimizer</a><a href="#algorithms">Algorithms</a><a href="#about">About</a>
+    </nav>
+    <div class="top-actions">
+      <label class="theme-control" for="themeSelect"><span>THEME</span>
+        <select id="themeSelect" aria-label="Choose theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+      </label>
+      <a class="nav-cta" href="#workspace">Launch workspace <span>↗</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero section-shell" id="overview">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> INTELLIGENCE FOR EVERY INVENTORY DECISION</div>
+        <h1>Make every<br><em>space count.</em></h1>
+        <p class="hero-lead">A smarter way to decide what belongs in your warehouse. Compare four algorithmic strategies and find the most valuable stock combination for your available capacity.</p>
+        <div class="hero-actions"><a class="primary-btn" href="#workspace">Optimize inventory <span>↗</span></a><a class="text-link" href="#algorithms">Explore the algorithms <span>↓</span></a></div>
+        <div class="hero-metrics"><div><strong>04</strong><span>ALGORITHMS</span></div><i></i><div><strong>01</strong><span>SHARED PROBLEM</span></div><i></i><div><strong>100%</strong><span>INTERACTIVE</span></div></div>
+      </div>
+      <div class="hero-visual">
+        <div class="image-frame main-photo"><img src="https://images.unsplash.com/photo-1587293852726-70cdb56c2866?auto=format&fit=crop&w=1200&q=85" alt="Modern warehouse storage racks" onerror="this.src='https://images.unsplash.com/photo-1587293852726-70cdb56c2866?auto=format&fit=crop&w=1200&q=85'"></div>
+        <div class="image-tag"><span class="tag-dot"></span><div><b>WAREHOUSE CONTROL</b><small>Capacity meets opportunity</small></div></div>
+        <div class="floating-stat"><span class="stat-icon">↗</span><small>OPTIMIZATION GOAL</small><strong>Maximum value</strong><span>Within available capacity</span></div>
+        <div class="vertical-note">PLAN · PRIORITIZE · OPTIMIZE</div>
+      </div>
+    </section>
+
+    <section class="intro-strip section-shell">
+      <div class="strip-label">THE CHALLENGE / 01</div>
+      <p>Warehouse space is limited. Every product has a weight and a value. <strong>Which combination should you store</strong> to get the highest total value without crossing your capacity?</p>
+      <div class="strip-image"><img src="https://images.unsplash.com/photo-1565610222536-ef125c59da2e?auto=format&fit=crop&w=500&q=80" alt="Warehouse aisle and inventory"></div>
+    </section>
+
+    <section class="workspace section-shell" id="workspace">
+      <div class="section-heading">
+        <div><div class="eyebrow">INTERACTIVE WORKSPACE / 02</div><h2>Optimize your <em>inventory.</em></h2></div>
+        <p>Enter your warehouse capacity and products. Each algorithm will solve the exact same 0/1 Knapsack problem using a different strategy.</p>
+      </div>
+      <div class="workspace-grid">
+        <aside class="input-panel panel">
+          <div class="panel-head"><div><span class="step-number">01</span><h3>Warehouse setup</h3></div><span class="live-label">● LIVE INPUT</span></div>
+          <label class="field-label" for="capacity">Maximum capacity <span>(weight units)</span></label>
+          <div class="capacity-input"><input id="capacity" type="number" min="1" max="10000" value="10"><span>UNITS</span></div>
+          <div class="products-title"><div><b>Inventory items</b><small>Add products with weight and value</small></div><button class="add-btn" id="addProduct">＋ Add item</button></div>
+          <div class="product-list" id="productList"></div>
+          <div class="input-footer"><span id="itemCount">4 ITEMS ADDED</span><button class="reset-btn" id="resetBtn">Reset example ↺</button></div>
+          <button class="run-btn" id="runAll">Run all algorithms <span>↗</span></button>
+          <p class="validation" id="validation" role="status">Maximum 20 items. Weight and value must be positive numbers.</p>
+        </aside>
+        <div class="results-panel">
+          <div class="result-top panel">
+            <div><div class="eyebrow">YOUR OPTIMIZATION RESULT</div><h3 id="resultTitle">Ready to optimize</h3><p id="resultSubtitle">Run the algorithms to compare the results.</p></div>
+            <div class="best-value"><small>BEST TOTAL VALUE</small><strong id="bestValue">—</strong><span id="bestWeight">Waiting for results</span></div>
+          </div>
+          <div class="algorithm-tabs" id="algorithmTabs">
+            <button class="algo-tab active" data-algo="brute">Brute force</button><button class="algo-tab" data-algo="greedy">Greedy</button><button class="algo-tab" data-algo="dp">Dynamic programming</button><button class="algo-tab" data-algo="backtracking">Backtracking</button>
+          </div>
+          <div class="algorithm-result panel" id="algorithmResult">
+            <div class="empty-state"><div class="empty-graphic">⌁</div><h3>Waiting for your input</h3><p>Run all algorithms to see the selected products, total weight, total value, execution time and a step-by-step explanation.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="comparison panel" id="comparison">
+        <div class="comparison-head"><div><div class="eyebrow">SIDE-BY-SIDE ANALYSIS</div><h3>Algorithm comparison</h3></div><span class="comparison-status" id="comparisonStatus">NOT RUN YET</span></div>
+        <div class="table-wrap"><table><thead><tr><th>ALGORITHM</th><th>SELECTED ITEMS</th><th>TOTAL WEIGHT</th><th>TOTAL VALUE</th><th>TIME COMPLEXITY</th></tr></thead><tbody id="comparisonBody"><tr><td colspan="5" class="table-empty">Results will appear here after execution.</td></tr></tbody></table></div>
+      </div>
+    </section>
+
+    <section class="algorithm-section section-shell" id="algorithms">
+      <div class="section-heading">
+        <div><div class="eyebrow">FOUR WAYS TO SOLVE / 03</div><h2>Different logic.<br><em>Same destination.</em></h2></div>
+        <p>Each approach uses the same product list and capacity, but makes decisions differently. Compare their speed, memory usage and ability to guarantee the best answer.</p>
+      </div>
+      <div class="algo-cards">
+        <article class="algo-card"><span class="card-index">01 / EXHAUSTIVE</span><div class="algo-mark">2<sup>n</sup></div><h3>Brute Force</h3><p>Checks every possible product combination and keeps the most valuable valid one.</p><div class="complexity"><span>TIME</span><b>O(2ⁿ)</b><span>SPACE</span><b>O(n)</b></div><div class="guarantee">✓ Always optimal</div></article>
+        <article class="algo-card"><span class="card-index">02 / HEURISTIC</span><div class="algo-mark">↗</div><h3>Greedy</h3><p>Ranks products by value-to-weight ratio and selects the best ratio that fits.</p><div class="complexity"><span>TIME</span><b>O(n log n)</b><span>SPACE</span><b>O(n)</b></div><div class="guarantee approximate">! Not always optimal</div></article>
+        <article class="algo-card"><span class="card-index">03 / OPTIMAL DP</span><div class="algo-mark">▦</div><h3>Dynamic Programming</h3><p>Builds a table of best values for smaller capacities and reuses those answers.</p><div class="complexity"><span>TIME</span><b>O(nW)</b><span>SPACE</span><b>O(nW)</b></div><div class="guarantee">✓ Always optimal</div></article>
+        <article class="algo-card"><span class="card-index">04 / SEARCH + PRUNE</span><div class="algo-mark">⌘</div><h3>Backtracking</h3><p>Explores include-or-exclude decisions and prunes branches that cannot improve the best result.</p><div class="complexity"><span>TIME</span><b>O(2ⁿ)</b><span>SPACE</span><b>O(n)</b></div><div class="guarantee">✓ Always optimal</div></article>
+      </div>
+    </section>
+
+    <section class="insight-section section-shell">
+      <div class="insight-image"><img src="https://images.unsplash.com/photo-1586864387967-d02ef85d93e8?auto=format&fit=crop&w=1100&q=85" alt="Organized logistics warehouse shelves"><div class="image-caption">SMARTER STORAGE STARTS WITH BETTER DECISIONS.</div></div>
+      <div class="insight-copy"><div class="eyebrow">THE MODEL / 04</div><h2>One problem.<br><em>Four perspectives.</em></h2><p>This project models inventory selection as the 0/1 Knapsack problem. Every item can either be selected once or left behind. The goal is to maximize the sum of item values while keeping the total weight within the warehouse capacity.</p><div class="model-points"><div><span>01</span><p><b>Input</b><small>Capacity, product names, weights and values.</small></p></div><div><span>02</span><p><b>Process</b><small>Four algorithms evaluate the same inventory.</small></p></div><div><span>03</span><p><b>Output</b><small>Selected products, total weight and maximum value.</small></p></div></div></div>
+    </section>
+
+    <section class="about section-shell" id="about">
+      <div><div class="eyebrow">PROJECT OVERVIEW / 05</div><h2>Warehouse decisions,<br><em>made intelligent.</em></h2></div>
+      <div class="about-right"><p>Smart Godown is an interactive learning project that demonstrates how algorithm design can support practical warehouse inventory decisions. It helps users understand the trade-offs between exhaustive search, heuristic selection, dynamic programming and backtracking.</p><div class="about-meta"><span>PROBLEM TYPE <b>0/1 KNAPSACK</b></span><span>APPROACHES <b>4 ALGORITHMS</b></span><span>INTERFACE <b>RESPONSIVE WEB APP</b></span></div></div>
+    </section>
+  </main>
+  <footer class="footer"><a class="brand" href="#home"><span class="brand-symbol">SG<span>+</span></span><span class="brand-copy"><strong>SMART GODOWN</strong><small>WAREHOUSE INTELLIGENCE</small></span></a><span>PLAN BETTER. STORE SMARTER.</span><a href="#home">BACK TO TOP ↑</a></footer>
+  <script src="script.js"></script>
+</body>
+</html>
