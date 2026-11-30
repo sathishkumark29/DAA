@@ -41,6 +41,9 @@ This is the 0/1 Knapsack Problem.
 - `style.css` – responsive black/white visual design, light/dark/system themes.
 - `script.js` – input validation, algorithm implementations, result rendering and comparison.
 
+  Collbarators
+  Pramod Akshay
+
 ## Notes
 - The Greedy method is a heuristic and may not return the optimal 0/1 Knapsack solution.
 - Brute Force and Backtracking are exponential, so the interface limits the input to 20 products.
